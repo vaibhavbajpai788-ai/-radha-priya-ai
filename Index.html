@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d2864">
+
+  <title>Radha Priya AI V2</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">राधे</div>
+      <div>
+        <h1>Radha Priya AI</h1>
+        <p>Your Devotional Companion</p>
+      </div>
+    </div>
+    <span class="version">V2</span>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="eyebrow">राधे राधे</p>
+      <h2>Welcome to Radha Priya AI</h2>
+      <p>
+        Explore the wisdom of the Bhagavad Gita,
+        Krishna Leela and the path of devotion.
+      </p>
+    </section>
+
+    <section class="quick-actions">
+      <button onclick="showTopic('gita')">📖 Bhagavad Gita</button>
+      <button onclick="showTopic('leela')">🦚 Krishna Leela</button>
+      <button onclick="showTopic('bhajan')">🎵 Bhajan</button>
+    </section>
+
+    <section class="chat-card">
+      <div class="chat-heading">
+        <div>
+          <h2>Devotional Chat</h2>
+          <p>Ask a question about devotion and spirituality.</p>
+        </div>
+        <span class="online">● Ready</span>
+      </div>
+
+      <div id="chatBox" class="chat-box" aria-live="polite">
+        <div class="message bot">
+          राधे राधे 🙏 Welcome! Ask me about Shri Krishna,
+          Radha Rani, Bhagavad Gita or Krishna Leela.
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <label for="userInput">Your message</label>
+        <div class="input-row">
+          <input
+            id="userInput"
+            type="text"
+            placeholder="Ask something spiritual..."
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="daily-card">
+      <p class="eyebrow">DAILY WISDOM</p>
+      <h2>Bhagavad Gita</h2>
+      <p id="dailyQuote">
+        कर्म करते रहो और फल की चिंता में मत उलझो।
+      </p>
+      <small>Inspired by Bhagavad Gita 2.47</small>
+    </section>
+
+    <section class="about">
+      <h2>About Radha Priya AI</h2>
+      <p>
+        A devotional learning companion designed to help
+        users explore Hindu spiritual traditions, Krishna
+        Leela and the teachings of the Bhagavad Gita.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>राधे राधे 🙏</p>
+    <small>Radha Priya AI V2 · Devotional Learning Companion</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
