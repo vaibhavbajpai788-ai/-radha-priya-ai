@@ -1,102 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6d2864">
-
-  <title>Radha Priya AI V2</title>
-
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#54204e">
+  <meta name="description" content="Radha Priya AI - Radha Krishna bhakti, Bhagavad Gita and devotional learning companion.">
+  <title>Radha Priya AI – Devotional Companion</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-  <header class="header">
-    <div class="brand">
-      <div class="logo">राधे</div>
-      <div>
-        <h1>Radha Priya AI</h1>
-        <p>Your Devotional Companion</p>
-      </div>
-    </div>
-    <span class="version">V2</span>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Radha Priya AI home">
+      <span class="brand-mark">राधे</span>
+      <span>
+        <strong>Radha Priya AI</strong>
+        <small>भक्ति • ज्ञान • शांति</small>
+      </span>
+    </a>
+    <span class="version">V3.0</span>
   </header>
 
   <main class="container">
-
     <section class="hero">
-      <p class="eyebrow">राधे राधे</p>
-      <h2>Welcome to Radha Priya AI</h2>
-      <p>
-        Explore the wisdom of the Bhagavad Gita,
-        Krishna Leela and the path of devotion.
-      </p>
+      <div class="hero-content">
+        <span class="eyebrow">॥ श्री राधे ॥</span>
+        <h1>भक्ति की राह पर<br><em>आपका स्वागत है</em></h1>
+        <p>श्री राधा-कृष्ण, भगवद्गीता और आध्यात्मिक ज्ञान को सरल भाषा में समझें।</p>
+        <a class="primary-link" href="#assistant">बातचीत शुरू करें <span>→</span></a>
+      </div>
+      <div class="hero-symbol" aria-hidden="true">ॐ</div>
     </section>
 
-    <section class="quick-actions">
-      <button onclick="showTopic('gita')">📖 Bhagavad Gita</button>
-      <button onclick="showTopic('leela')">🦚 Krishna Leela</button>
-      <button onclick="showTopic('bhajan')">🎵 Bhajan</button>
+    <section class="daily-panel">
+      <div>
+        <span class="eyebrow">आज का चिंतन</span>
+        <h2 id="dailyTitle">आज का संदेश</h2>
+        <p id="dailyQuote">अपने कर्म को ईमानदारी से करें और मन को शांत रखें।</p>
+        <small id="dailySource">दैनिक आध्यात्मिक चिंतन</small>
+      </div>
+      <div class="sun-symbol" aria-hidden="true">☀</div>
     </section>
 
-    <section class="chat-card">
-      <div class="chat-heading">
+    <section class="section">
+      <div class="section-heading">
         <div>
-          <h2>Devotional Chat</h2>
-          <p>Ask a question about devotion and spirituality.</p>
+          <span class="eyebrow">EXPLORE</span>
+          <h2>ज्ञान के विषय</h2>
         </div>
-        <span class="online">● Ready</span>
+        <p>अपनी रुचि का विषय चुनें।</p>
       </div>
 
-      <div id="chatBox" class="chat-box" aria-live="polite">
-        <div class="message bot">
-          राधे राधे 🙏 Welcome! Ask me about Shri Krishna,
-          Radha Rani, Bhagavad Gita or Krishna Leela.
+      <div class="topic-grid">
+        <button class="topic-card" data-topic="gita">
+          <span class="topic-icon">📖</span>
+          <strong>भगवद्गीता</strong>
+          <small>कर्म, ज्ञान और जीवन</small>
+        </button>
+        <button class="topic-card" data-topic="radha">
+          <span class="topic-icon">🌸</span>
+          <strong>राधा रानी</strong>
+          <small>प्रेम और भक्ति</small>
+        </button>
+        <button class="topic-card" data-topic="krishna">
+          <span class="topic-icon">🦚</span>
+          <strong>श्रीकृष्ण</strong>
+          <small>जीवन और लीलाएँ</small>
+        </button>
+        <button class="topic-card" data-topic="peace">
+          <span class="topic-icon">🪷</span>
+          <strong>मन की शांति</strong>
+          <small>धैर्य और सकारात्मकता</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="section library-section" id="library">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LEARN</span>
+          <h2>वचन संग्रह</h2>
+        </div>
+        <span class="count" id="resultCount">0 विचार</span>
+      </div>
+
+      <label class="search-label" for="searchInput">विषय या शब्द खोजें</label>
+      <input id="searchInput" class="search-input" type="search"
+        placeholder="जैसे: कर्म, प्रेम, धैर्य..." autocomplete="off">
+
+      <div class="filter-row" aria-label="विचारों की श्रेणी">
+        <button class="filter-chip active" data-filter="all">सभी</button>
+        <button class="filter-chip" data-filter="karma">कर्म</button>
+        <button class="filter-chip" data-filter="devotion">भक्ति</button>
+        <button class="filter-chip" data-filter="peace">शांति</button>
+        <button class="filter-chip" data-filter="kindness">करुणा</button>
+      </div>
+
+      <div id="wisdomList" class="wisdom-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section assistant-section" id="assistant">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR COMPANION</span>
+          <h2>Devotional Assistant</h2>
+        </div>
+        <span class="ready-status"><i></i> Ready</span>
+      </div>
+      <p class="section-intro">आध्यात्मिक विषय पर अपना सवाल लिखें।</p>
+
+      <div class="suggestions">
+        <button data-prompt="भगवद्गीता का मुख्य संदेश क्या है?">गीता का संदेश</button>
+        <button data-prompt="मन को शांत कैसे रखें?">मन की शांति</button>
+        <button data-prompt="भक्ति का क्या अर्थ है?">भक्ति का अर्थ</button>
+      </div>
+
+      <div id="chatBox" class="chat-box" aria-live="polite" aria-label="Chat messages">
+        <div class="message bot-message">
+          राधे राधे 🙏 आपका स्वागत है। आप गीता, भक्ति, श्रीकृष्ण और आध्यात्मिक जीवन के बारे में पूछ सकते हैं।
         </div>
       </div>
 
       <form id="chatForm" class="chat-form">
-        <label for="userInput">Your message</label>
-        <div class="input-row">
-          <input
-            id="userInput"
-            type="text"
-            placeholder="Ask something spiritual..."
-            autocomplete="off"
-            required
-          >
-          <button type="submit">Send</button>
-        </div>
+        <label class="sr-only" for="userInput">अपना सवाल लिखें</label>
+        <input id="userInput" type="text" maxlength="500"
+          placeholder="अपना सवाल यहाँ लिखें..." autocomplete="off" required>
+        <button type="submit" aria-label="Send message">भेजें</button>
       </form>
+      <p class="demo-note">यह संस्करण स्थानीय ज्ञान-संग्रह पर आधारित है; उत्तर live AI-generated नहीं हैं।</p>
     </section>
 
-    <section class="daily-card">
-      <p class="eyebrow">DAILY WISDOM</p>
-      <h2>Bhagavad Gita</h2>
-      <p id="dailyQuote">
-        कर्म करते रहो और फल की चिंता में मत उलझो।
-      </p>
-      <small>Inspired by Bhagavad Gita 2.47</small>
+    <section class="closing-panel">
+      <span>॥ राधे राधे ॥</span>
+      <h2>प्रेम, सेवा और सद्भाव</h2>
+      <p>ज्ञान को जीवन में उतारना ही सच्चा अभ्यास है।</p>
     </section>
-
-    <section class="about">
-      <h2>About Radha Priya AI</h2>
-      <p>
-        A devotional learning companion designed to help
-        users explore Hindu spiritual traditions, Krishna
-        Leela and the teachings of the Bhagavad Gita.
-      </p>
-    </section>
-
   </main>
 
-  <footer>
-    <p>राधे राधे 🙏</p>
-    <small>Radha Priya AI V2 · Devotional Learning Companion</small>
+  <footer class="footer">
+    <strong>Radha Priya AI</strong>
+    <p>एक आध्यात्मिक learning companion</p>
+    <small>V3.0 · Devotional learning project</small>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
-  </html>
+                                    </html>
